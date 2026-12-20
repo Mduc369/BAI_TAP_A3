@@ -1,0 +1,16 @@
+# File biên dịch / trung gian C++ (Dev-C++ / MinGW-w64)
+*.exe
+*.o
+*.obj
+*.out
+*.layout
+*.depend
+*.cbp
+*.save
+*.gch
+
+# File hệ thống / IDE
+Thumbs.db
+.DS_Store
+.vscode/
+.vs/
