@@ -1,4 +1,4 @@
-# Chủ đề 12: Bệnh viện nội trú — Giường và viện phí
+# Chủ đề 12: Bệnh viện nội trú - Giường và viện phí
 
 Kho mã nguồn bài tập lớn / đồ án C++ (OOP) quản lý giường nội trú, xếp giường, dịch vụ phát sinh, tính viện phí (Strategy Pattern) và thống kê công suất.
 
