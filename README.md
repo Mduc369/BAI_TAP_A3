@@ -11,7 +11,7 @@ Toàn bộ dữ liệu mẫu, mã giường, mã bệnh nhân và thông tin li�
 - `AI_LOG.md`: Nhật ký sử dụng AI trong quá trình thực hiện.
 
 ## Quy ước nhánh & commit
-- Nhánh chính: `main` (hoặc nhánh mặc định của kho — chỉ nhận code qua Pull Request).
+- Nhánh chính: `main` (hoặc nhánh mặc định của kho - chỉ nhận code qua Pull Request).
 - Nhánh tính năng:
   - `tinh-nang/khung-giuong-va-nha-may` (TV1 - Trưởng nhóm)
   - `tinh-nang/benh-nhan-va-thanh-toan` (TV2)
