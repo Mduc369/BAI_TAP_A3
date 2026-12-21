@@ -1,4 +1,4 @@
-#ifndef  BENHNHAN_H
+#ifndef BENHNHAN_H
 #define BENHNHAN_H
 
 #include <iostream>
