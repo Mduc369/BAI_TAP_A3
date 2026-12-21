@@ -14,6 +14,6 @@ Giuong* GiuongFactory::taoGiuong(int loai, const string& maGiuong) {
         case 1: return new GiuongThuong(maGiuong);
         case 2: return new GiuongDichVu(maGiuong);
         case 3: return new GiuongVIP(maGiuong);
-        default: return nullptr;
+        default: return 0;
     }
 }
