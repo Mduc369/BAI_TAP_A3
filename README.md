@@ -13,7 +13,7 @@ Toàn bộ dữ liệu mẫu, mã giường, mã bệnh nhân và thông tin li�
 ## Quy ước nhánh & commit
 - Nhánh chính: `main` (hoặc nhánh mặc định của kho - chỉ nhận code qua Pull Request).
 - Nhánh tính năng:
-  - `tinh-nang/khung-giuong-va-nha-may` (TV1 - Trưởng nhóm)
+  - `tinh-nang/khung-giuong-va-vien-phi` (TV1 - Trưởng nhóm)
   - `tinh-nang/benh-nhan-va-thanh-toan` (TV2)
   - `tinh-nang/khoa-va-benh-vien` (TV3)
   - `tinh-nang/menu-nhap-lieu-thong-ke` (TV4)
