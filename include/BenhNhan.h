@@ -1,10 +1,8 @@
 #ifndef BENHNHAN_H
 #define BENHNHAN_H
 
-#include <iostream>
 #include <string>
 #include "Giuong.h"
-using namespace std;
 
 struct Ngay {
     int ngay;
@@ -12,149 +10,67 @@ struct Ngay {
     int nam;
 };
 
-struct DVPhatSinh {
-    string tenDV;
+struct DichVuPhatSinh {
+    std::string tenDV;
     double chiPhi;
 };
 
 class BenhNhan {
 protected:
-    string maBN;
-    string hoTen;
+    std::string maBN;
+    std::string hoTen;
     int namSinh;
 
 public:
-    BenhNhan(string ma, string ten, int ns) {
-        maBN = ma;
-        hoTen = ten;
-        namSinh = ns;
-    }
+    BenhNhan(std::string ma, std::string ten, int ns);
+    virtual ~BenhNhan();
 
-    virtual ~BenhNhan() = default; // Ham huy ao
+    std::string getMaBN() const;
+    std::string getHoTen() const;
+    int getNamSinh() const;
 
-    string getMaBN() const { return maBN; }
-    string getHoTen() const { return hoTen; }
-    int getNamSinh() const { return namSinh; }
-
-    virtual void hienThi() const {
-        cout << "Ma BN      : " << maBN << endl;
-        cout << "Ho ten     : " << hoTen << endl;
-        cout << "Nam sinh   : " << namSinh << endl;
-    }
+    virtual void hienThi() const;
 };
 
 class BenhNhanNoiTru : public BenhNhan {
 protected:
-    static const int MAX_DV = 50;    // So dich vu toi da
-    Giuong* giuongHienTai;           // Chi tro toi giuong (khong delete)
+    static const int MAX_DV = 50;
+    Giuong* giuongHienTai;
     Ngay ngayNhapVien;
-    DichVuPhatSinh dsDichVu[MAX_DV]; // Mang tinh luu dich vu phat sinh
-    int soDichVu;                    // Dem so dich vu da them
-    bool daRaVien;                   // false = dang nam, true = da ra vien
+    DichVuPhatSinh dsDichVu[MAX_DV];
+    int soDichVu;
+    bool daRaVien;
 
 public:
-    BNNoiTru(string ma, string ten, int ns, Ngay ngay)
-        : BenhNhan(ma, ten, ns) {
-        giuongHienTai = nullptr;
-        ngayNhapVien = ngay;
-        soDichVu = 0;
-        daRaVien = false;
-    }
+    BenhNhanNoiTru(std::string ma, std::string ten, int ns, Ngay ngay);
 
-    // Getter co ban de BenhVien.h / KhoaDieuTri goi
-    Giuong* getGiuong() const { return giuongHienTai; }
-    Ngay getNgayNhapVien() const { return ngayNhapVien; }
-    int getSoDichVu() const { return soDichVu; }
-    bool isDaRaVien() const { return daRaVien; }
+    Giuong* getGiuong() const;
+    Ngay getNgayNhapVien() const;
+    int getSoDichVu() const;
+    bool isDaRaVien() const;
 
-    // Gan hoac chuyen sang giuong khac
-    void ganGiuong(Giuong* g) {
-        giuongHienTai = g;
-    }
+    void ganGiuong(Giuong* g);
+    void themDV(const DichVuPhatSinh& dv);
+    double tongTienDV() const;
+    double tinhVienPhiGoc(int soNgay) const;
+    void danhDauRaVien();
 
-    // Them 1 dich vu phat sinh vao mang
-    void themDV(const DVPhatSinh& dv) {
-        if (dv.chiPhi < 0) {
-            cout << "-> Loi: Chi phi khong duoc am!" << endl;
-            return;
-        }
-        if (soDichVu >= MAX_DV) {
-            cout << "-> Loi: Da dat toi da " << MAX_DV << " dich vu!" << endl;
-            return;
-        }
-        dsDichVu[soDichVu] = dv;
-        soDichVu++;
-    }
-
-    // Cong don tien tat ca dich vu da su dung
-    double tongTienDV() const {
-        double tong = 0;
-        for (int i = 0; i < soDichVu; i++) {
-            tong = tong + dsDichVu[i].chiPhi;
-        }
-        return tong;
-    }
-
-    // Vien phi goc = tien giuong + tien an + tien dich vu
-    double tinhVienPhiGoc(int soNgay) const {
-        if (giuongHienTai == nullptr || soNgay <= 0) {
-            return 0;
-        }
-        double tienGiuong = soNgay * giuongHienTai->giaGiuongNgay();
-        double tienAn = soNgay * giuongHienTai->tienAn();
-        return tienGiuong + tienAn + tongTienDichVu();
-    }
-
-    // Danh dau benh nhan da xuat vien
-    void danhDauRaVien() {
-        daRaVien = true;
-        giuongHienTai = nullptr;
-    }
-
-    void hienThi() const override {
-        BenhNhan::hienThi();
-        cout << "Ngay nhap  : " << ngayNhapVien.ngay << "/"
-             << ngayNhapVien.thang << "/" << ngayNhapVien.nam << endl;
-
-        if (giuongHienTai != nullptr) {
-            cout << "Giuong     : " << giuongHienTai->getMa() << endl;
-        } else {
-            cout << "Giuong     : Chua co" << endl;
-        }
-
-        if (daRaVien) {
-            cout << "Trang thai : Da ra vien" << endl;
-        } else {
-            cout << "Trang thai : Dang dieu tri" << endl;
-        }
-
-        cout << "Tien DV    : " << (long long)(tongTienDichVu() + 0.5)
-             << " VND (" << soDichVu << " dich vu)" << endl;
-    }
+    void hienThi() const override;
 };
 
-class BNBHYT : public BNNoiTru {
+class BNBHYT : public BenhNhanNoiTru {
 private:
-    string maTheBHYT;
+    std::string maTheBHYT;
     double tyLeHuong; // VD: 0.8 = 80%
 
 public:
-    BNBHYT(string ma, string ten, int ns, Ngay ngay,
-                 string maThe, double tyLe)
-        : BenhNhanNoiTru(ma, ten, ns, ngay) {
-        maTheBHYT = maThe;
-        tyLeHuong = tyLe;
-    }
+    BNBHYT(std::string ma, std::string ten, int ns, Ngay ngay,
+           std::string maThe, double tyLe);
 
-    string getMaTheBHYT() const { return maTheBHYT; }
-    double getTyLeHuong() const { return tyLeHuong; }
+    std::string getMaTheBHYT() const;
+    double getTyLeHuong() const;
 
-    void hienThi() const override {
-        BNNoiTru::hienThi();
-        int phanTram = (int)(tyLeHuong * 100 + 0.5);
-        cout << "The BHYT   : " << maTheBHYT
-             << " (huong " << phanTram << "%)" << endl;
-    }
+    void hienThi() const override;
 };
 
 #endif
