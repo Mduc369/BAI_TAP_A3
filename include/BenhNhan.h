@@ -61,7 +61,7 @@ public:
 class BNBHYT : public BenhNhanNoiTru {
 private:
     string maTheBHYT;
-    double tyLeHuong; // VD: 0.8 = 80%
+    double tyLeHuong;
 
 public:
     BNBHYT(string ma, string ten, int ns, Ngay ngay,
