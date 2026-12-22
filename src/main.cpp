@@ -43,10 +43,10 @@ int main() {
 
     for (;;) {
         cout << "\n\t\tHE THONG QUAN LY BENH VIEN (BAI_TAP_A3)\n";
-        cout << "1. Hien thi danh sach khoa\n";
+        cout << "1. Tiep nhan benh nhan noi tru\n";
         cout << "2. Hien thi toan bo benh nhan\n";
         cout << "3. Hien thi thong ke\n";
-        cout << "4. Tiep nhan benh nhan noi tru\n";
+        cout << "4. Hien thi danh sach khoa\n";
         cout << "5. Chuyen giuong\n";
         cout << "6. Them dich vu\n";
         cout << "7. Xuat vien\n";
