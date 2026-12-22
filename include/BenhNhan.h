@@ -12,7 +12,7 @@ struct Ngay {
     int nam;
 };
 
-struct DichVuPhatSinh {
+struct DVPhatSinh {
     string tenDV;
     double chiPhi;
 };
@@ -53,7 +53,7 @@ protected:
     bool daRaVien;                   // false = dang nam, true = da ra vien
 
 public:
-    BenhNhanNoiTru(string ma, string ten, int ns, Ngay ngay)
+    BNNoiTru(string ma, string ten, int ns, Ngay ngay)
         : BenhNhan(ma, ten, ns) {
         giuongHienTai = nullptr;
         ngayNhapVien = ngay;
@@ -73,7 +73,7 @@ public:
     }
 
     // Them 1 dich vu phat sinh vao mang
-    void themDichVu(const DichVuPhatSinh& dv) {
+    void themDV(const DVPhatSinh& dv) {
         if (dv.chiPhi < 0) {
             cout << "-> Loi: Chi phi khong duoc am!" << endl;
             return;
@@ -87,7 +87,7 @@ public:
     }
 
     // Cong don tien tat ca dich vu da su dung
-    double tongTienDichVu() const {
+    double tongTienDV() const {
         double tong = 0;
         for (int i = 0; i < soDichVu; i++) {
             tong = tong + dsDichVu[i].chiPhi;
@@ -133,13 +133,13 @@ public:
     }
 };
 
-class BenhNhanBHYT : public BenhNhanNoiTru {
+class BNBHYT : public BNNoiTru {
 private:
     string maTheBHYT;
     double tyLeHuong; // VD: 0.8 = 80%
 
 public:
-    BenhNhanBHYT(string ma, string ten, int ns, Ngay ngay,
+    BNBHYT(string ma, string ten, int ns, Ngay ngay,
                  string maThe, double tyLe)
         : BenhNhanNoiTru(ma, ten, ns, ngay) {
         maTheBHYT = maThe;
@@ -150,7 +150,7 @@ public:
     double getTyLeHuong() const { return tyLeHuong; }
 
     void hienThi() const override {
-        BenhNhanNoiTru::hienThi();
+        BNNoiTru::hienThi();
         int phanTram = (int)(tyLeHuong * 100 + 0.5);
         cout << "The BHYT   : " << maTheBHYT
              << " (huong " << phanTram << "%)" << endl;
