@@ -10,7 +10,7 @@ namespace {
 
 int nhapLuaChon(int minVal, int maxVal) {
     while (true) {
-        std::cout << "Chon (0-6): ";
+        std::cout << "Chon (" << minVal << "-" << maxVal << "): ";
         std::string line;
         if (!std::getline(std::cin, line)) {
             std::cin.clear();
@@ -18,8 +18,8 @@ int nhapLuaChon(int minVal, int maxVal) {
         }
 
         std::istringstream iss(line);
-        int chon;
-        char extra;
+        int chon = 0;
+        char extra = '\0';
         if (!(iss >> chon) || (iss >> extra)) {
             std::cout << "Nhap sai.\n";
             continue;
@@ -70,6 +70,8 @@ int chayMenu(BenhVien& benhVien) {
                     break;
                 case 0:
                     return 0;
+                default:
+                    break;
             }
         } catch (const std::exception& e) {
             std::cout << "Loi: " << e.what() << "\n";
