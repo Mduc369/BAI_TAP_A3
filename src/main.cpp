@@ -42,7 +42,7 @@ int main() {
     int chon = 0;
 
     for (;;) {
-        cout << "\n\t\tHE THONG QUAN LY BENH VIEN (BAI_TAP_A3)\n";
+        cout << "\n\t\tHE THONG QUAN LY BENH VIEN\n";
         cout << "1. Tiep nhan benh nhan noi tru\n";
         cout << "2. Hien thi toan bo benh nhan\n";
         cout << "3. Hien thi thong ke\n";
