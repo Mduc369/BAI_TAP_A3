@@ -10,7 +10,7 @@ using namespace std;
 namespace {
 
 int nhapLuaChon(int minVal, int maxVal) {
-    for (;;) {
+    while (true) {
         cout << "Chon (" << minVal << "-" << maxVal << "): ";
         string line;
         if (!getline(cin, line)) {
@@ -38,36 +38,36 @@ int nhapLuaChon(int minVal, int maxVal) {
 namespace TinhNangMenu {
 
 int chayMenu(BenhVien& benhVien) {
-    for (;;) {
+    while (true) {
         cout << "\n1. Nhap vien va xep giuong\n"
-             << "2. Chuyen giuong\n"
-             << "3. Ghi dich vu phat sinh\n"
-             << "4. Ra vien va tinh vien phi\n"
-             << "5. Tinh trang giuong\n"
-             << "6. Thong ke cong suat\n"
-             << "0. Thoat\n";
+                  << "2. Chuyen giuong\n"
+                  << "3. Ghi dich vu phat sinh\n"
+                  << "4. Ra vien va tinh vien phi\n"
+                  << "5. Tinh trang giuong\n"
+                  << "6. Thong ke cong suat\n"
+                  << "0. Thoat\n";
 
         int chon = nhapLuaChon(0, 6);
 
         try {
             switch (chon) {
                 case 1:
-                    cout << "[TODO] Goi ham nhap vien tren " << benhVien.getMaBenhVien() << "\n";
+                    // benhVien.nhapVienVaXepGiuong();
                     break;
                 case 2:
-                    cout << "[TODO] Goi ham chuyen giuong\n";
+                    // benhVien.chuyenGiuong();
                     break;
                 case 3:
-                    cout << "[TODO] Goi ham ghi dich vu phat sinh\n";
+                    // benhVien.ghiDichVuPhatSinh();
                     break;
                 case 4:
-                    cout << "[TODO] Goi ham ra vien va tinh vien phi\n";
+                    // benhVien.raVienVaTinhVienPhi();
                     break;
                 case 5:
-                    benhVien.hienThiDanhSachKhoa();
+                    // benhVien.tinhTrangGiuong();
                     break;
                 case 6:
-                    benhVien.hienThiThongKe();
+                    // benhVien.thongKeCongSuat();
                     break;
                 case 0:
                     return 0;
@@ -77,6 +77,7 @@ int chayMenu(BenhVien& benhVien) {
         } catch (const std::exception& e) {
             cout << "Loi: " << e.what() << "\n";
         }
+        (void)benhVien;
     }
 }
 
