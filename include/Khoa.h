@@ -27,17 +27,17 @@ public:
     Giuong* timGiuong(string maGiuong) const;
     Giuong* timGiuongTrong() const;
 
-    bool tiepNhanBenhNhan(BenhNhanNoiTru* bn);
+    bool tiepNhan(BNNoiTru* bn);
     bool chuyenGiuong(string maBN, string maGiuongMoi);
     bool xuatVien(string maBN);
 
     bool themDichVu(string maBN, string tenDV, double chiPhi);
 
-    void hienThiDanhSachGiuong() const;
-    void hienThiDanhSachBenhNhan() const;
+    void danhSachGiuong() const;
+    void danhSachBN() const;
 
     int demGiuongTrong() const;
-    int demGiuongDangSuDung() const;
+    int demGiuongDangSD() const;
 };
 
 #endif
