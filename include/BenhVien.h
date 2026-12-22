@@ -2,33 +2,41 @@
 #define BENHVIEN_H
 
 #include <string>
-#include <vector>
-#include "Khoa.h"
+#include "KhoaDieuTri.h"
 
-using namespace std;
+class BenhNhanNoiTru;
 
 class BenhVien {
 private:
-    string maBenhVien;
-    string tenBenhVien;
-    vector<Khoa*> danhSachKhoa;
+    static const int MAX_KHOA = 30;
+
+    std::string maBenhVien;
+    std::string tenBenhVien;
+    KhoaDieuTri* danhSachKhoa[MAX_KHOA];
+    int soKhoa;
+
+    int timViTriKhoa(const std::string& maKhoa) const;
 
 public:
-    BenhVien(string ma, string ten);
+    BenhVien(std::string ma, std::string ten);
     ~BenhVien();
 
-    string getMaBenhVien() const;
-    string getTenBenhVien() const;
+    std::string getMaBenhVien() const;
+    std::string getTenBenhVien() const;
 
-    void themKhoa(Khoa* khoa);
-    Khoa* timKhoa(string maKhoa);
+    bool themKhoa(KhoaDieuTri* khoa);
+    KhoaDieuTri* timKhoa(const std::string& maKhoa) const;
 
-    bool tiepNhanBenhNhan(string maKhoa, BenhNhanNoiTru* benhNhan);
-    bool chuyenGiuong(string maKhoa, string maBenhNhan,
-                      string maGiuongMoi);
-    bool xuatVien(string maKhoa, string maBenhNhan);
+    bool tiepNhanBenhNhan(const std::string& maKhoa, BenhNhanNoiTru* benhNhan);
+    bool chuyenGiuong(const std::string& maKhoa, const std::string& maBenhNhan,
+                      const std::string& maGiuongMoi);
+    bool xuatVien(const std::string& maKhoa, const std::string& maBenhNhan);
+    bool themDichVu(const std::string& maKhoa, const std::string& maBenhNhan,
+                    const std::string& tenDV, double chiPhi);
 
     void hienThiDanhSachKhoa() const;
+    void hienThiToanBoBenhNhan() const;
+    void hienThiThongKe() const;
 };
 
 #endif
