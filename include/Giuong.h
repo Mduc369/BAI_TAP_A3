@@ -54,5 +54,4 @@ public:
     // loai: 1 - Thuong, 2 - Dich vu, 3 - VIP
     static Giuong* taoGiuong(int loai, const string& maGiuong);
 };
-
 #endif

@@ -24,7 +24,7 @@ private:
     int timViTriBenhNhan(const std::string& maBN) const;
 
 public:
-    KhoaDieuTri(std::string ma, std::string ten);
+    KhoaDieuTri(string ma, string ten);
     ~KhoaDieuTri();
 
     string getMaKhoa() const;
