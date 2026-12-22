@@ -4,9 +4,16 @@
 #include <stdlib.h>
 
 #include "BenhVien.h"
+#include "KhoaDieuTri.h"
+#include "BenhNhan.h"
 #include "Tinhnangmenu.h"
 
 using namespace std;
+
+static void xoaDongNhap() {
+    cin.clear();
+    cin.ignore(10000, '\n');
+}
 
 int main() {
     BenhVien bv("BV01", "Benh Vien Da Khoa");
@@ -14,41 +21,132 @@ int main() {
 
     for (;;) {
         cout << "\n===== HE THONG QUAN LY BENH VIEN (BAI_TAP_A3) =====\n";
-        cout << "1. Hien thi danh sach khoa / giuong\n";
-        cout << "2. Tiep nhan benh nhan / dat giuong\n";
-        cout << "3. Xuat vien / thanh toan\n";
-        cout << "4. Chay menu chuc nang (Tinhnangmenu)\n";
+        cout << "1. Hien thi danh sach khoa\n";
+        cout << "2. Hien thi toan bo benh nhan\n";
+        cout << "3. Hien thi thong ke\n";
+        cout << "4. Tiep nhan benh nhan noi tru\n";
+        cout << "5. Chuyen giuong\n";
+        cout << "6. Them dich vu\n";
+        cout << "7. Xuat vien\n";
+        cout << "8. Chay menu chuc nang (Tinhnangmenu)\n";
         cout << "0. Thoat\n";
         cout << "Nhap lua chon: ";
 
         if (!(cin >> chon)) {
-            cin.clear();
-            cin.ignore(10000, '\n');
+            xoaDongNhap();
             cout << "Lua chon khong hop le!\n";
             continue;
         }
-        cin.ignore(10000, '\n');
+        xoaDongNhap();
 
         switch (chon) {
             case 1:
-                // Goi ham hien thi cua BenhVien (vd: bv.hienThiDanhSach();)
-                cout << "[TODO] Noi ham hien thi cua BenhVien.\n";
+                bv.hienThiDanhSachKhoa();
                 break;
+
             case 2:
-                // Goi ham tiep nhan cua BenhVien
-                cout << "[TODO] Noi ham tiep nhan benh nhan.\n";
+                bv.hienThiToanBoBenhNhan();
                 break;
+
             case 3:
-                // Goi ham thanh toan / xuat vien
-                cout << "[TODO] Noi ham thanh toan.\n";
+                bv.hienThiThongKe();
                 break;
-            case 4:
-                // Goi ham menu trong Tinhnangmenu.h/.cpp
-                cout << "[TODO] Noi ham Tinhnangmenu.\n";
+
+            case 4: {
+                string maKhoa, maBN, tenBN, maGiuong;
+                int soNgay = 0;
+                cout << "Nhap ma khoa: ";
+                getline(cin, maKhoa);
+                cout << "Nhap ma benh nhan: ";
+                getline(cin, maBN);
+                cout << "Nhap ho ten benh nhan: ";
+                getline(cin, tenBN);
+                cout << "Nhap ma giuong: ";
+                getline(cin, maGiuong);
+                cout << "Nhap so ngay dieu tri: ";
+                if (!(cin >> soNgay)) {
+                    xoaDongNhap();
+                    cout << "So ngay khong hop le!\n";
+                    break;
+                }
+                xoaDongNhap();
+
+                BenhNhanNoiTru* bn = new BenhNhanNoiTru(maBN, tenBN, maGiuong, soNgay);
+                if (bv.tiepNhanBenhNhan(maKhoa, bn)) {
+                    cout << "Tiep nhan thanh cong!\n";
+                } else {
+                    delete bn;
+                    bn = 0;
+                    cout << "Tiep nhan that bai (kiem tra ma khoa hoac giuong)!\n";
+                }
                 break;
+            }
+
+            case 5: {
+                string maKhoa, maBN, maGiuongMoi;
+                cout << "Nhap ma khoa: ";
+                getline(cin, maKhoa);
+                cout << "Nhap ma benh nhan: ";
+                getline(cin, maBN);
+                cout << "Nhap ma giuong moi: ";
+                getline(cin, maGiuongMoi);
+
+                if (bv.chuyenGiuong(maKhoa, maBN, maGiuongMoi)) {
+                    cout << "Chuyen giuong thanh cong!\n";
+                } else {
+                    cout << "Chuyen giuong that bai!\n";
+                }
+                break;
+            }
+
+            case 6: {
+                string maKhoa, maBN, tenDV;
+                double chiPhi = 0.0;
+                cout << "Nhap ma khoa: ";
+                getline(cin, maKhoa);
+                cout << "Nhap ma benh nhan: ";
+                getline(cin, maBN);
+                cout << "Nhap ten dich vu: ";
+                getline(cin, tenDV);
+                cout << "Nhap chi phi: ";
+                if (!(cin >> chiPhi)) {
+                    xoaDongNhap();
+                    cout << "Chi phi khong hop le!\n";
+                    break;
+                }
+                xoaDongNhap();
+
+                if (bv.themDichVu(maKhoa, maBN, tenDV, chiPhi)) {
+                    cout << "Them dich vu thanh cong!\n";
+                } else {
+                    cout << "Them dich vu that bai!\n";
+                }
+                break;
+            }
+
+            case 7: {
+                string maKhoa, maBN;
+                cout << "Nhap ma khoa: ";
+                getline(cin, maKhoa);
+                cout << "Nhap ma benh nhan: ";
+                getline(cin, maBN);
+
+                if (bv.xuatVien(maKhoa, maBN)) {
+                    cout << "Xuat vien thanh cong!\n";
+                } else {
+                    cout << "Xuat vien that bai!\n";
+                }
+                break;
+            }
+
+            case 8:
+                chayMenu(bv);
+                break;
+
             case 0:
                 cout << "Dang thoat chuong trinh...\n";
                 return 0;
+
             default:
                 cout << "Chuc nang khong ton tai!\n";
                 break;
