@@ -39,7 +39,7 @@ std::string KhoaDieuTri::getTenKhoa() const {
 
 int KhoaDieuTri::timViTriGiuong(const std::string& maGiuong) const {
     for (int i = 0; i < soGiuong; i++) {
-        if (danhSachGiuong[i] != 0 && danhSachGiuong[i]->getMa() == maGiuong) {
+        if (danhSachGiuong[i] != 0 && danhSachGiuong[i]->getMaGiuong() == maGiuong) {
             return i;
         }
     }
@@ -63,7 +63,7 @@ bool KhoaDieuTri::themGiuong(Giuong* g) {
         std::cout << "Loi: Khoa da dat toi da " << MAX_GIUONG << " giuong!\n";
         return false;
     }
-    if (timViTriGiuong(g->getMa()) != -1) {
+    if (timViTriGiuong(g->getMaGiuong()) != -1) {
         std::cout << "Loi: Ma giuong da ton tai!\n";
         return false;
     }
@@ -92,6 +92,21 @@ bool KhoaDieuTri::tiepNhanBenhNhan(BenhNhanNoiTru* bn) {
         std::cout << "Loi: Ma benh nhan da ton tai trong khoa!\n";
         return false;
     }
+
+    Giuong* g = bn->getGiuong();
+    if (g != 0) {
+        int idxG = timViTriGiuong(g->getMaGiuong());
+        if (idxG == -1) {
+            std::cout << "Loi: Giuong khong thuoc khoa nay!\n";
+            return false;
+        }
+        if (danhSachGiuong[idxG]->isDangSuDung()) {
+            std::cout << "Loi: Giuong dang co nguoi su dung!\n";
+            return false;
+        }
+        danhSachGiuong[idxG]->xepBenhNhan(bn->getMaBN());
+    }
+
     danhSachBenhNhan[soBenhNhan] = bn;
     soBenhNhan++;
     return true;
@@ -117,7 +132,17 @@ bool KhoaDieuTri::chuyenGiuong(const std::string& maBN, const std::string& maGiu
         std::cout << "Loi: Benh nhan da ra vien!\n";
         return false;
     }
+    if (giuongMoi->isDangSuDung()) {
+        std::cout << "Loi: Giuong moi dang su dung!\n";
+        return false;
+    }
 
+    Giuong* giuongCu = bn->getGiuong();
+    if (giuongCu != 0) {
+        giuongCu->giaiPhong();
+    }
+
+    giuongMoi->xepBenhNhan(bn->getMaBN());
     bn->ganGiuong(giuongMoi);
     return true;
 }
@@ -129,7 +154,12 @@ bool KhoaDieuTri::xuatVien(const std::string& maBN) {
         return false;
     }
 
-    danhSachBenhNhan[idxBN]->danhDauRaVien();
+    BenhNhanNoiTru* bn = danhSachBenhNhan[idxBN];
+    Giuong* g = bn->getGiuong();
+    if (g != 0) {
+        g->giaiPhong();
+    }
+    bn->danhDauRaVien();
     return true;
 }
 
@@ -167,9 +197,8 @@ int KhoaDieuTri::demGiuongTrong() const {
 
 int KhoaDieuTri::demGiuongDangSuDung() const {
     int dem = 0;
-    for (int i = 0; i < soBenhNhan; i++) {
-        BenhNhanNoiTru* bn = danhSachBenhNhan[i];
-        if (bn != 0 && !bn->isDaRaVien() && bn->getGiuong() != 0) {
+    for (int i = 0; i < soGiuong; i++) {
+        if (danhSachGiuong[i] != 0 && danhSachGiuong[i]->isDangSuDung()) {
             dem++;
         }
     }
