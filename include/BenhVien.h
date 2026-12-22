@@ -10,30 +10,30 @@ using namespace std;
 
 class BenhVien {
 private:
-    string maBenhVien;
-    string tenBenhVien;
-    vector<Khoa*> danhSachKhoa;
+    string maBV;
+    string tenBV;
+    vector<Khoa*> dsKhoa;
 
 public:
     BenhVien(string ma, string ten);
     ~BenhVien();
 
-    string getMaBenhVien() const;
-    string getTenBenhVien() const;
+    string getMaBV() const;
+    string getTenBV() const;
 
     bool themKhoa(Khoa* khoa);
     Khoa* timKhoa(string maKhoa) const;
 
-    bool tiepNhanBenhNhan(string maKhoa, BenhNhanNoiTru* bn);
+    bool nhanBN(string maKhoa, BNNoiTru* bn);
     bool chuyenGiuong(string maKhoa, string maBN, string maGiuongMoi);
     bool xuatVien(string maKhoa, string maBN);
 
-    bool themDichVu(string maKhoa, string maBN,
+    bool themDV(string maKhoa, string maBN,
                     string tenDV, double chiPhi);
 
-    void hienThiDanhSachKhoa() const;
-    void hienThiToanBoBenhNhan() const;
-    void hienThiThongKe() const;
+    void inKhoa() const;
+    void inBN() const;
+    void inThongKe() const;
 };
 
 #endif
