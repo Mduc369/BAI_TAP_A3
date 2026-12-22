@@ -187,7 +187,7 @@ void KhoaDieuTri::hienThiDanhSachBenhNhan() const {
     for (int i = 0; i < soBenhNhan; i++) {
         if (danhSachBenhNhan[i] != 0) {
             danhSachBenhNhan[i]->hienThi();
-            cout << "-------------------------\n";
+            cout << "\t\t\n";
         }
     }
 }
