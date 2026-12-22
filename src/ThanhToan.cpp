@@ -1,66 +1,50 @@
-#ifndef THANHTOAN_H
-#define THANHTOAN_H
+#include "ThanhToan.h"
 
-#include <string>
-using namespace std;
+namespace {
+double chuanHoaTyLe(double tyLe) {
+    if (tyLe < 0.0) return 0.0;
+    if (tyLe > 1.0) return 1.0;
+    return tyLe;
+}
+}
 
-class CachThanhToan {
-public:
-    virtual ~CachThanhToan() = default; // Ham huy ao
+CachThanhToan::~CachThanhToan() {
+}
 
-    virtual double tinhTienPhaiTra(double tongGoc) const = 0;
-    virtual string tenPhuongThuc() const = 0;
-};
+double ThanhToanTuChiTra::tinhTienPhaiTra(double tongGoc) const {
+    if (tongGoc < 0.0) return 0.0;
+    return tongGoc;
+}
 
-class ThanhToanTuChiTra : public CachThanhToan {
-public:
-    double tinhTienPhaiTra(double tongGoc) const override {
-        return tongGoc;
-    }
+std::string ThanhToanTuChiTra::tenPhuongThuc() const {
+    return "Tu chi tra (100%)";
+}
 
-    string tenPhuongThuc() const override {
-        return "Tu chi tra (100%)";
-    }
-};
+ThanhToanBHYT::ThanhToanBHYT(double tyLe) {
+    tyLeChiTra = chuanHoaTyLe(tyLe);
+}
 
-class ThanhToanBHYT : public CachThanhToan {
-private:
-    double tyLeChiTra;
+double ThanhToanBHYT::tinhTienPhaiTra(double tongGoc) const {
+    if (tongGoc < 0.0) return 0.0;
+    return tongGoc * (1.0 - tyLeChiTra);
+}
 
-public:
-    ThanhToanBHYT(double tyLe) {
-        tyLeChiTra = tyLe;
-    }
+std::string ThanhToanBHYT::tenPhuongThuc() const {
+    int phanTram = (int)(tyLeChiTra * 100.0 + 0.5);
+    return "BHYT chi tra " + std::to_string(phanTram) + "%";
+}
 
-    double tinhTienPhaiTra(double tongGoc) const override {
-        return tongGoc * (1 - tyLeChiTra);
-    }
+ThanhToanMienGiam::ThanhToanMienGiam(double tyLe, std::string lyDoMG) {
+    tyLeMienGiam = chuanHoaTyLe(tyLe);
+    lyDo = lyDoMG;
+}
 
-    string tenPhuongThuc() const override {
-        int phanTram = (int)(tyLeChiTra * 100 + 0.5);
-        return "BHYT chi tra " + to_string(phanTram) + "%";
-    }
-};
+double ThanhToanMienGiam::tinhTienPhaiTra(double tongGoc) const {
+    if (tongGoc < 0.0) return 0.0;
+    return tongGoc * (1.0 - tyLeMienGiam);
+}
 
-class ThanhToanMienGiam : public CachThanhToan {
-private:
-    double tyLeMienGiam;
-    string lyDo;
-
-public:
-    ThanhToanMienGiam(double tyLe, string lyDoMG) {
-        tyLeMienGiam = tyLe;
-        lyDo = lyDoMG;
-    }
-
-    double tinhTienPhaiTra(double tongGoc) const override {
-        return tongGoc * (1 - tyLeMienGiam);
-    }
-
-    string tenPhuongThuc() const override {
-        int phanTram = (int)(tyLeMienGiam * 100 + 0.5);
-        return "Mien giam " + to_string(phanTram) + "% (" + lyDo + ")";
-    }
-};
-
-#endif
+std::string ThanhToanMienGiam::tenPhuongThuc() const {
+    int phanTram = (int)(tyLeMienGiam * 100.0 + 0.5);
+    return "Mien giam " + std::to_string(phanTram) + "% (" + lyDo + ")";
+}
