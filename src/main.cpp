@@ -53,25 +53,36 @@ int main() {
                 break;
 
             case 4: {
-                string maKhoa, maBN, tenBN, maGiuong;
-                int soNgay = 0;
+                string maKhoa, maBN, tenBN;
+                int namSinh = 0;
+                int ngay = 1, thang = 1, nam = 2026;
+
                 cout << "Nhap ma khoa: ";
                 getline(cin, maKhoa);
                 cout << "Nhap ma benh nhan: ";
                 getline(cin, maBN);
                 cout << "Nhap ho ten benh nhan: ";
                 getline(cin, tenBN);
-                cout << "Nhap ma giuong: ";
-                getline(cin, maGiuong);
-                cout << "Nhap so ngay dieu tri: ";
-                if (!(cin >> soNgay)) {
+                cout << "Nhap nam sinh: ";
+                if (!(cin >> namSinh)) {
                     xoaDongNhap();
-                    cout << "So ngay khong hop le!\n";
+                    cout << "Nam sinh khong hop le!\n";
+                    break;
+                }
+                cout << "Nhap ngay nhap vien (ngay thang nam): ";
+                if (!(cin >> ngay >> thang >> nam)) {
+                    xoaDongNhap();
+                    cout << "Ngay khong hop le!\n";
                     break;
                 }
                 xoaDongNhap();
 
-                BenhNhanNoiTru* bn = new BenhNhanNoiTru(maBN, tenBN, maGiuong, soNgay);
+                Ngay ngayNhap;
+                ngayNhap.ngay = ngay;
+                ngayNhap.thang = thang;
+                ngayNhap.nam = nam;
+
+                BenhNhanNoiTru* bn = new BenhNhanNoiTru(maBN, tenBN, namSinh, ngayNhap);
                 if (bv.tiepNhanBenhNhan(maKhoa, bn)) {
                     cout << "Tiep nhan thanh cong!\n";
                 } else {
@@ -140,7 +151,7 @@ int main() {
             }
 
             case 8:
-                chayMenu(bv);
+                TinhNangMenu::chayMenu(bv);
                 break;
 
             case 0:
