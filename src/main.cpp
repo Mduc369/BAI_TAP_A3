@@ -114,7 +114,6 @@ int main() {
                bv.hienThiDanhSachKhoa();
                 break;
             }
-
             case 5: {
                 string maKhoa, maBN, maGiuongMoi;
                 cout << "Nhap ma khoa: ";
