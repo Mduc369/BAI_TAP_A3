@@ -9,7 +9,7 @@
 using namespace std;
 
 int main() {
-    BenhVien bv;
+    BenhVien bv("BV01", "Benh Vien Da Khoa");
     int chon = 0;
 
     for (;;) {
