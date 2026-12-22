@@ -99,7 +99,7 @@ bool BenhVien::themDichVu(
 }
 
 void BenhVien::hienThiDanhSachKhoa() const {
-    cout << "\n========== DANH SACH KHOA ==========\n";
+    cout << "\n\t DANH SACH KHOA\n";
 
     if (danhSachKhoa.empty()) {
         cout << "Benh vien chua co khoa nao!\n";
@@ -113,12 +113,12 @@ void BenhVien::hienThiDanhSachKhoa() const {
         cout << "Ten khoa: "
              << danhSachKhoa[i]->getTenKhoa() << endl;
 
-        cout << "-------------------------\n";
+        cout << "\t\t\n";
     }
 }
 
 void BenhVien::hienThiToanBoBenhNhan() const {
-    cout << "\n========== BENH NHAN TOAN VIEN ==========\n";
+    cout << "\n\t BENH NHAN TOAN VIEN\n";
 
     for (size_t i = 0; i < danhSachKhoa.size(); i++) {
         cout << "\nKhoa: "
@@ -139,8 +139,7 @@ void BenhVien::hienThiThongKe() const {
     }
 
     tongGiuong = giuongTrong + giuongDangSuDung;
-
-    cout << "\n========== THONG KE BENH VIEN ==========\n";
+    cout << "\n\t THONG KE BENH VIEN\n";
     cout << "Tong so khoa: " << danhSachKhoa.size() << endl;
     cout << "Tong so giuong: " << tongGiuong << endl;
     cout << "Giuong trong: " << giuongTrong << endl;
