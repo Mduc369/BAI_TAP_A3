@@ -2,7 +2,7 @@
 #define THANHTOAN_H
 
 #include <string>
-
+using namespace std;
 class CachThanhToan {
 public:
     virtual ~CachThanhToan();
@@ -25,19 +25,19 @@ public:
     ThanhToanBHYT(double tyLe);
 
     double tinhTienPhaiTra(double tongGoc) const override;
-    std::string tenPhuongThuc() const override;
+    string tenPhuongThuc() const override;
 };
 
 class ThanhToanMienGiam : public CachThanhToan {
 private:
     double tyLeMienGiam;
-    std::string lyDo;
+    string lyDo;
 
 public:
-    ThanhToanMienGiam(double tyLe, std::string lyDoMG);
+    ThanhToanMienGiam(double tyLe, string lyDoMG);
 
     double tinhTienPhaiTra(double tongGoc) const override;
-    std::string tenPhuongThuc() const override;
+    string tenPhuongThuc() const override;
 };
 
 #endif

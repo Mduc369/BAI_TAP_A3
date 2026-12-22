@@ -3,6 +3,7 @@
 
 #include <string>
 #include "Giuong.h"
+using namespace std;
 
 struct Ngay {
     int ngay;
@@ -11,24 +12,23 @@ struct Ngay {
 };
 
 struct DichVuPhatSinh {
-    std::string tenDV;
+string tenDV;
     double chiPhi;
 };
 
 class BenhNhan {
 protected:
-    std::string maBN;
-    std::string hoTen;
+    string maBN;
+    string hoTen;
     int namSinh;
 
 public:
-    BenhNhan(std::string ma, std::string ten, int ns);
+    BenhNhan(string ma, string ten, int ns);
     virtual ~BenhNhan();
 
-    std::string getMaBN() const;
-    std::string getHoTen() const;
+    string getMaBN() const;
+        string getHoTen() const;
     int getNamSinh() const;
-
     virtual void hienThi() const;
 };
 
@@ -42,7 +42,7 @@ protected:
     bool daRaVien;
 
 public:
-    BenhNhanNoiTru(std::string ma, std::string ten, int ns, Ngay ngay);
+    BenhNhanNoiTru(string ma, string ten, int ns, Ngay ngay);
 
     Giuong* getGiuong() const;
     Ngay getNgayNhapVien() const;
@@ -60,17 +60,16 @@ public:
 
 class BNBHYT : public BenhNhanNoiTru {
 private:
-    std::string maTheBHYT;
+    string maTheBHYT;
     double tyLeHuong; // VD: 0.8 = 80%
 
 public:
-    BNBHYT(std::string ma, std::string ten, int ns, Ngay ngay,
-           std::string maThe, double tyLe);
+    BNBHYT(string ma, string ten, int ns, Ngay ngay,
+           string maThe, double tyLe);
 
-    std::string getMaTheBHYT() const;
+    string getMaTheBHYT() const;
     double getTyLeHuong() const;
 
     void hienThi() const override;
 };
-
 #endif

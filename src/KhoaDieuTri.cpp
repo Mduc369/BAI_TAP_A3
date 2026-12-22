@@ -1,7 +1,8 @@
 #include "KhoaDieuTri.h"
 #include <iostream>
+using namespace std;
 
-KhoaDieuTri::KhoaDieuTri(std::string ma, std::string ten) {
+KhoaDieuTri::KhoaDieuTri(string ma, string ten) {
     maKhoa = ma;
     tenKhoa = ten;
     soGiuong = 0;
@@ -29,15 +30,15 @@ KhoaDieuTri::~KhoaDieuTri() {
     soBenhNhan = 0;
 }
 
-std::string KhoaDieuTri::getMaKhoa() const {
+string KhoaDieuTri::getMaKhoa() const {
     return maKhoa;
 }
 
-std::string KhoaDieuTri::getTenKhoa() const {
+string KhoaDieuTri::getTenKhoa() const {
     return tenKhoa;
 }
 
-int KhoaDieuTri::timViTriGiuong(const std::string& maGiuong) const {
+int KhoaDieuTri::timViTriGiuong(const string& maGiuong) const {
     for (int i = 0; i < soGiuong; i++) {
         if (danhSachGiuong[i] != 0 && danhSachGiuong[i]->getMaGiuong() == maGiuong) {
             return i;
@@ -60,11 +61,11 @@ bool KhoaDieuTri::themGiuong(Giuong* g) {
         return false;
     }
     if (soGiuong >= MAX_GIUONG) {
-        std::cout << "Loi: Khoa da dat toi da " << MAX_GIUONG << " giuong!\n";
+        cout << "Loi: Khoa da dat toi da " << MAX_GIUONG << " giuong!\n";
         return false;
     }
     if (timViTriGiuong(g->getMaGiuong()) != -1) {
-        std::cout << "Loi: Ma giuong da ton tai!\n";
+        cout << "Loi: Ma giuong da ton tai!\n";
         return false;
     }
     danhSachGiuong[soGiuong] = g;
@@ -85,11 +86,11 @@ bool KhoaDieuTri::tiepNhanBenhNhan(BenhNhanNoiTru* bn) {
         return false;
     }
     if (soBenhNhan >= MAX_BENH_NHAN) {
-        std::cout << "Loi: Khoa da dat toi da " << MAX_BENH_NHAN << " benh nhan!\n";
+        cout << "Loi: Khoa da dat toi da " << MAX_BENH_NHAN << " benh nhan!\n";
         return false;
     }
     if (timViTriBenhNhan(bn->getMaBN()) != -1) {
-        std::cout << "Loi: Ma benh nhan da ton tai trong khoa!\n";
+        cout << "Loi: Ma benh nhan da ton tai trong khoa!\n";
         return false;
     }
 
@@ -97,11 +98,11 @@ bool KhoaDieuTri::tiepNhanBenhNhan(BenhNhanNoiTru* bn) {
     if (g != 0) {
         int idxG = timViTriGiuong(g->getMaGiuong());
         if (idxG == -1) {
-            std::cout << "Loi: Giuong khong thuoc khoa nay!\n";
+            cout << "Loi: Giuong khong thuoc khoa nay!\n";
             return false;
         }
         if (danhSachGiuong[idxG]->isDangSuDung()) {
-            std::cout << "Loi: Giuong dang co nguoi su dung!\n";
+            cout << "Loi: Giuong dang co nguoi su dung!\n";
             return false;
         }
         danhSachGiuong[idxG]->xepBenhNhan(bn->getMaBN());
@@ -115,13 +116,13 @@ bool KhoaDieuTri::tiepNhanBenhNhan(BenhNhanNoiTru* bn) {
 bool KhoaDieuTri::chuyenGiuong(const std::string& maBN, const std::string& maGiuongMoi) {
     int idxBN = timViTriBenhNhan(maBN);
     if (idxBN == -1) {
-        std::cout << "Loi: Khong tim thay benh nhan!\n";
+       cout << "Loi: Khong tim thay benh nhan!\n";
         return false;
     }
 
     int idxGiuong = timViTriGiuong(maGiuongMoi);
     if (idxGiuong == -1) {
-        std::cout << "Loi: Khong tim thay giuong moi!\n";
+        cout << "Loi: Khong tim thay giuong moi!\n";
         return false;
     }
 
@@ -129,11 +130,11 @@ bool KhoaDieuTri::chuyenGiuong(const std::string& maBN, const std::string& maGiu
     Giuong* giuongMoi = danhSachGiuong[idxGiuong];
 
     if (bn->isDaRaVien()) {
-        std::cout << "Loi: Benh nhan da ra vien!\n";
+        cout << "Loi: Benh nhan da ra vien!\n";
         return false;
     }
     if (giuongMoi->isDangSuDung()) {
-        std::cout << "Loi: Giuong moi dang su dung!\n";
+        cout << "Loi: Giuong moi dang su dung!\n";
         return false;
     }
 
@@ -147,10 +148,10 @@ bool KhoaDieuTri::chuyenGiuong(const std::string& maBN, const std::string& maGiu
     return true;
 }
 
-bool KhoaDieuTri::xuatVien(const std::string& maBN) {
+bool KhoaDieuTri::xuatVien(const string& maBN) {
     int idxBN = timViTriBenhNhan(maBN);
     if (idxBN == -1) {
-        std::cout << "Loi: Khong tim thay benh nhan!\n";
+        cout << "Loi: Khong tim thay benh nhan!\n";
         return false;
     }
 
@@ -163,10 +164,10 @@ bool KhoaDieuTri::xuatVien(const std::string& maBN) {
     return true;
 }
 
-bool KhoaDieuTri::themDichVu(const std::string& maBN, const std::string& tenDV, double chiPhi) {
+bool KhoaDieuTri::themDichVu(const string& maBN, const string& tenDV, double chiPhi) {
     int idxBN = timViTriBenhNhan(maBN);
     if (idxBN == -1) {
-        std::cout << "Loi: Khong tim thay benh nhan!\n";
+        cout << "Loi: Khong tim thay benh nhan!\n";
         return false;
     }
 
@@ -179,14 +180,14 @@ bool KhoaDieuTri::themDichVu(const std::string& maBN, const std::string& tenDV, 
 
 void KhoaDieuTri::hienThiDanhSachBenhNhan() const {
     if (soBenhNhan == 0) {
-        std::cout << "Khoa chua co benh nhan nao!\n";
+        cout << "Khoa chua co benh nhan nao!\n";
         return;
     }
 
     for (int i = 0; i < soBenhNhan; i++) {
         if (danhSachBenhNhan[i] != 0) {
             danhSachBenhNhan[i]->hienThi();
-            std::cout << "-------------------------\n";
+            cout << "-------------------------\n";
         }
     }
 }

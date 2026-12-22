@@ -4,14 +4,15 @@
 #include <string>
 #include "Giuong.h"
 #include "BenhNhan.h"
+using namespace std;
 
 class KhoaDieuTri {
 private:
     static const int MAX_GIUONG = 100;
     static const int MAX_BENH_NHAN = 200;
 
-    std::string maKhoa;
-    std::string tenKhoa;
+    string maKhoa;
+    string tenKhoa;
 
     Giuong* danhSachGiuong[MAX_GIUONG];
     int soGiuong;
@@ -26,16 +27,16 @@ public:
     KhoaDieuTri(std::string ma, std::string ten);
     ~KhoaDieuTri();
 
-    std::string getMaKhoa() const;
-    std::string getTenKhoa() const;
+    string getMaKhoa() const;
+    string getTenKhoa() const;
 
     bool themGiuong(Giuong* g);
-    Giuong* timGiuong(const std::string& maGiuong) const;
+    Giuong* timGiuong(const string& maGiuong) const;
 
     bool tiepNhanBenhNhan(BenhNhanNoiTru* bn);
-    bool chuyenGiuong(const std::string& maBN, const std::string& maGiuongMoi);
-    bool xuatVien(const std::string& maBN);
-    bool themDichVu(const std::string& maBN, const std::string& tenDV, double chiPhi);
+    bool chuyenGiuong(const string& maBN, const string& maGiuongMoi);
+    bool xuatVien(const string& maBN);
+    bool themDichVu(const string& maBN, const string& tenDV, double chiPhi);
 
     void hienThiDanhSachBenhNhan() const;
     int demGiuongTrong() const;
