@@ -97,7 +97,7 @@ void BenhNhanNoiTru::hienThi() const {
               << ngayNhapVien.thang << "/" << ngayNhapVien.nam << std::endl;
 
     if (giuongHienTai != 0) {
-        std::cout << "Giuong     : " << giuongHienTai->getMa() << std::endl;
+        std::cout << "Giuong     : " << giuongHienTai->getMaGiuong() << std::endl;
     } else {
         std::cout << "Giuong     : Chua co" << std::endl;
     }
