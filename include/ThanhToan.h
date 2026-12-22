@@ -8,13 +8,13 @@ public:
     virtual ~CachThanhToan();
 
     virtual double tinhTienPhaiTra(double tongGoc) const = 0;
-    virtual std::string tenPhuongThuc() const = 0;
+    virtual string tenPhuongThuc() const = 0;
 };
 
 class ThanhToanTuChiTra : public CachThanhToan {
 public:
     double tinhTienPhaiTra(double tongGoc) const override;
-    std::string tenPhuongThuc() const override;
+    string tenPhuongThuc() const override;
 };
 
 class ThanhToanBHYT : public CachThanhToan {
