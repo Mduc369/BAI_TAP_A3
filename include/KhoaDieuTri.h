@@ -20,8 +20,8 @@ private:
     BenhNhanNoiTru* danhSachBenhNhan[MAX_BENH_NHAN];
     int soBenhNhan;
 
-    int timViTriGiuong(const std::string& maGiuong) const;
-    int timViTriBenhNhan(const std::string& maBN) const;
+    int timViTriGiuong(const string& maGiuong) const;
+    int timViTriBenhNhan(const string& maBN) const;
 
 public:
     KhoaDieuTri(string ma, string ten);
