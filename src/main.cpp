@@ -111,43 +111,7 @@ int main() {
                 break;
 
             case 4: {
-                string maKhoa, maBN, tenBN;
-                int namSinh = 0;
-                int ngay = 1, thang = 1, nam = 2026;
-
-                cout << "Nhap ma khoa: ";
-                getline(cin, maKhoa);
-                cout << "Nhap ma benh nhan: ";
-                getline(cin, maBN);
-                cout << "Nhap ho ten benh nhan: ";
-                getline(cin, tenBN);
-                cout << "Nhap nam sinh: ";
-                if (!(cin >> namSinh)) {
-                    xoaDongNhap();
-                    cout << "Nam sinh khong hop le!\n";
-                    break;
-                }
-                cout << "Nhap ngay nhap vien (ngay thang nam): ";
-                if (!(cin >> ngay >> thang >> nam)) {
-                    xoaDongNhap();
-                    cout << "Ngay khong hop le!\n";
-                    break;
-                }
-                xoaDongNhap();
-
-                Ngay ngayNhap;
-                ngayNhap.ngay = ngay;
-                ngayNhap.thang = thang;
-                ngayNhap.nam = nam;
-
-                BenhNhanNoiTru* bn = new BenhNhanNoiTru(maBN, tenBN, namSinh, ngayNhap);
-                if (bv.tiepNhanBenhNhan(maKhoa, bn)) {
-                    cout << "Tiep nhan thanh cong!\n";
-                } else {
-                    delete bn;
-                    bn = 0;
-                    cout << "Tiep nhan that bai (kiem tra ma khoa hoac giuong)!\n";
-                }
+               bv.hienThiDanhSachKhoa();
                 break;
             }
 
