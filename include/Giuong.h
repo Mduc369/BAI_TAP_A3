@@ -33,17 +33,17 @@ public:
     double tienAn() const override;
 };
 
-class GiuongDichVu : public Giuong {
+class GiuongDichVu : public GiuongThuong {
 public:
-    GiuongDichVu(string ma) : Giuong(ma) {}
+    GiuongDichVu(string ma) : GiuongThuong(ma) {}
     string loaiGiuong() const override { return "Dich vu"; }
     double giaGiuongNgay() const override;
     double tienAn() const override;
 };
 
-class GiuongVIP : public Giuong {
+class GiuongVIP : public GiuongDichVu {
 public:
-    GiuongVIP(string ma) : Giuong(ma) {}
+    GiuongVIP(string ma) : GiuongDichVu(ma) {}
     string loaiGiuong() const override { return "VIP"; }
     double giaGiuongNgay() const override;
     double tienAn() const override;
