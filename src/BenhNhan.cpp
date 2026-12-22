@@ -7,10 +7,8 @@ BenhNhan::BenhNhan(string ma, string ten, int ns) {
     hoTen = ten;
     namSinh = ns;
 }
-
 BenhNhan::~BenhNhan() {
 }
-
 string BenhNhan::getMaBN() const {
     return maBN;
 }
@@ -22,14 +20,12 @@ string BenhNhan::getHoTen() const {
 int BenhNhan::getNamSinh() const {
     return namSinh;
 }
-
 void BenhNhan::hienThi() const {
     cout << "Ma BN      : " << maBN << endl;
     cout << "Ho ten     : " << hoTen << endl;
     cout << "Nam sinh   : " << namSinh << endl;
 }
-
-BenhNhanNoiTru::BenhNhanNoiTru(std::string ma, std::string ten, int ns, Ngay ngay)
+BenhNhanNoiTru::BenhNhanNoiTru(string ma, string ten, int ns, Ngay ngay)
     : BenhNhan(ma, ten, ns) {
     giuongHienTai = 0;
     ngayNhapVien = ngay;
