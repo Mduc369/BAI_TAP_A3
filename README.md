@@ -10,7 +10,7 @@ Toàn bộ dữ liệu mẫu, mã giường, mã bệnh nhân và thông tin li�
 - `src/`: Các file cài đặt (`.cpp`) theo từng nhánh tính năng.
 - `AI_LOG.md`: Nhật ký sử dụng AI trong quá trình thực hiện.
 
-## Quy ước nhánh & commit
+## Quy ước nhánh và commit
 - Nhánh chính: `main` (hoặc nhánh mặc định của kho - chỉ nhận code qua Pull Request).
 - Nhánh tính năng:
   - `tinh-nang/khung-giuong` (TV1 - Trưởng nhóm)
@@ -19,5 +19,5 @@ Toàn bộ dữ liệu mẫu, mã giường, mã bệnh nhân và thông tin li�
   - `tinh-nang/menu-nhap-lieu-thong-ke` (TV4)
 - Commit: `<loai>: <mo ta ngan gon>` (`them:`, `sua:`, `loi:`, `tailieu:`).
 
-## Biên dịch & chạy (MinGW-w64 / Dev-C++)
+## Biên dịch và chạy (MinGW-w64 / Dev-C++)
 Tạo project C++ (Console Application), thêm toàn bộ file trong `include/` và `src/` vào project rồi Build & Run.
