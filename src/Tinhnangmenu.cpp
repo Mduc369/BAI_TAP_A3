@@ -5,27 +5,28 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+using namespace std;
 
 namespace {
 
 int nhapLuaChon(int minVal, int maxVal) {
     while (true) {
-        std::cout << "Chon (" << minVal << "-" << maxVal << "): ";
-        std::string line;
-        if (!std::getline(std::cin, line)) {
-            std::cin.clear();
+        cout << "Chon (" << minVal << "-" << maxVal << "): ";
+        string line;
+        if (!getline(cin, line)) {
+            cin.clear();
             return 0;
         }
 
-        std::istringstream iss(line);
+        istringstream iss(line);
         int chon = 0;
         char extra = '\0';
         if (!(iss >> chon) || (iss >> extra)) {
-            std::cout << "Nhap sai.\n";
+            cout << "Nhap sai.\n";
             continue;
         }
         if (chon < minVal || chon > maxVal) {
-            std::cout << "Ngoai pham vi.\n";
+            cout << "Ngoai pham vi.\n";
             continue;
         }
         return chon;
@@ -38,7 +39,7 @@ namespace TinhNangMenu {
 
 int chayMenu(BenhVien& benhVien) {
     while (true) {
-        std::cout << "\n1. Nhap vien va xep giuong\n"
+        cout << "\n1. Nhap vien va xep giuong\n"
                   << "2. Chuyen giuong\n"
                   << "3. Ghi dich vu phat sinh\n"
                   << "4. Ra vien va tinh vien phi\n"
@@ -74,7 +75,7 @@ int chayMenu(BenhVien& benhVien) {
                     break;
             }
         } catch (const std::exception& e) {
-            std::cout << "Loi: " << e.what() << "\n";
+            cout << "Loi: " << e.what() << "\n";
         }
         (void)benhVien;
     }
