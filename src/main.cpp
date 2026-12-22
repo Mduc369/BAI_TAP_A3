@@ -62,7 +62,7 @@ int main() {
         xoaDongNhap();
 
         switch (chon) {
-            case 1:
+            case 1:{
                 string maKhoa, maBN, tenBN;
                 int namSinh = 0;
                 int ngay = 1, thang = 1, nam = 2026;
@@ -102,14 +102,14 @@ int main() {
                 }
                 break;
             }
-            case 2:
+            case 2:{
                 bv.hienThiToanBoBenhNhan();
                 break;
-
-            case 3:
+            }
+            case 3:{
                 bv.hienThiThongKe();
                 break;
-
+            }
             case 4: {
                bv.hienThiDanhSachKhoa();
                 break;
@@ -171,14 +171,14 @@ int main() {
                 break;
             }
 
-            case 8:
+            case 8:{
                 TinhNangMenu::chayMenu(bv);
                 break;
-
-            case 0:
+            }
+            case 0:{
                 cout << "Dang thoat chuong trinh...\n";
                 return 0;
-
+            }
             default:
                 cout << "Chuc nang khong ton tai!\n";
                 break;
