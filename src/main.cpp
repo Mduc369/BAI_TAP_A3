@@ -16,24 +16,37 @@ static void xoaDongNhap() {
 }
 
 static void khoiTaoDuLieuMau(BenhVien& bv) {
-    KhoaDieuTri* khoaNoi = new KhoaDieuTri("23456", "Khoa Noi Tong Hop");
+    KhoaDieuTri* khoaNoi = new KhoaDieuTri("1001", "Khoa Noi Tong Hop");
     khoaNoi->themGiuong(GiuongFactory::taoGiuong(1, "G01"));
     khoaNoi->themGiuong(GiuongFactory::taoGiuong(2, "G02"));
     khoaNoi->themGiuong(GiuongFactory::taoGiuong(3, "G03"));
+    if (!bv.themKhoa(khoaNoi)) { delete khoaNoi; khoaNoi = 0; }
 
-    if (!bv.themKhoa(khoaNoi)) {
-        delete khoaNoi;
-        khoaNoi = 0;
-    }
-
-    KhoaDieuTri* khoaNgoai = new KhoaDieuTri("K02", "Khoa Ngoai");
+    KhoaDieuTri* khoaNgoai = new KhoaDieuTri("1002", "Khoa Ngoai");
     khoaNgoai->themGiuong(GiuongFactory::taoGiuong(1, "G04"));
     khoaNgoai->themGiuong(GiuongFactory::taoGiuong(2, "G05"));
+    if (!bv.themKhoa(khoaNgoai)) { delete khoaNgoai; khoaNgoai = 0; }
 
-    if (!bv.themKhoa(khoaNgoai)) {
-        delete khoaNgoai;
-        khoaNgoai = 0;
-    }
+    KhoaDieuTri* khoaNhi = new KhoaDieuTri("1003", "Khoa Nhi");
+    khoaNhi->themGiuong(GiuongFactory::taoGiuong(1, "G06"));
+    khoaNhi->themGiuong(GiuongFactory::taoGiuong(2, "G07"));
+    khoaNhi->themGiuong(GiuongFactory::taoGiuong(3, "G08"));
+    if (!bv.themKhoa(khoaNhi)) { delete khoaNhi; khoaNhi = 0; }
+
+    KhoaDieuTri* khoaSan = new KhoaDieuTri("1004", "Khoa San");
+    khoaSan->themGiuong(GiuongFactory::taoGiuong(1, "G09"));
+    khoaSan->themGiuong(GiuongFactory::taoGiuong(2, "G10"));
+    if (!bv.themKhoa(khoaSan)) { delete khoaSan; khoaSan = 0; }
+
+    KhoaDieuTri* khoaCapCuu = new KhoaDieuTri("1005", "Khoa Cap Cuu");
+    khoaCapCuu->themGiuong(GiuongFactory::taoGiuong(1, "G11"));
+    khoaCapCuu->themGiuong(GiuongFactory::taoGiuong(3, "G12"));
+    if (!bv.themKhoa(khoaCapCuu)) { delete khoaCapCuu; khoaCapCuu = 0; }
+
+    KhoaDieuTri* khoaTruyenNhiem = new KhoaDieuTri("1006", "Khoa Truyen Nhiem");
+    khoaTruyenNhiem->themGiuong(GiuongFactory::taoGiuong(1, "G13"));
+    khoaTruyenNhiem->themGiuong(GiuongFactory::taoGiuong(2, "G14"));
+    if (!bv.themKhoa(khoaTruyenNhiem)) { delete khoaTruyenNhiem; khoaTruyenNhiem = 0; }
 }
 
 int main() {
