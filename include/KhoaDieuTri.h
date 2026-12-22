@@ -2,16 +2,22 @@
 #define KHOADIEUTRI_H
 
 #include <string>
-#include <vector>
 #include "Giuong.h"
 #include "BenhNhan.h"
 
 class KhoaDieuTri {
 private:
+    static const int MAX_GIUONG = 100;
+    static const int MAX_BENH_NHAN = 200;
+
     std::string maKhoa;
     std::string tenKhoa;
-    std::vector<Giuong*> danhSachGiuong;
-    std::vector<BenhNhanNoiTru*> danhSachBenhNhan;
+
+    Giuong* danhSachGiuong[MAX_GIUONG];
+    int soGiuong;
+
+    BenhNhanNoiTru* danhSachBenhNhan[MAX_BENH_NHAN];
+    int soBenhNhan;
 
     int timViTriGiuong(const std::string& maGiuong) const;
     int timViTriBenhNhan(const std::string& maBN) const;
